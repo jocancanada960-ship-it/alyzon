@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Aly</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #1a2238, #2e1a47);
+      color: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 30px 40px;
+      max-width: 680px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      color: #ff7a91;
+      letter-spacing: 0.5px;
+    }
+
+    .heart {
+      font-size: 2rem;
+      display: inline-block;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    p {
+      line-height: 1.6;
+      font-size: 1rem;
+      white-space: pre-wrap;
+      margin-top: 20px;
+      min-height: 300px;
+    }
+
+    /* typewriter effect */
+    .typewriter span {
+      border-right: 2px solid #ff7a91;
+      display: inline-block;
+      white-space: pre-wrap;
+      overflow: hidden;
+    }
+
+    .click-text {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      color: #ffb3c1;
+    }
+
+    @media screen and (max-width: 480px) {
+      .card {
+        padding: 20px;
+      }
+      h1 { font-size: 1.5rem; }
+      p { font-size: 0.95rem; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" onclick="startMessage(this)">
+    <div class="heart">💗</div>
+    <h1>HAPPY VALENTINE'S DAY ALY</h1>
+    <div class="click-text" id="clickText">Click here to open the message 💌</div>
+    <p id="message" class="typewriter"></p>
+  </div>
+
+  <script>
+    const text = `Hi Baby,
+
+Hindi ko man alam kung ano talaga tayo ngayon, pero alam ko na totoo yung nararamdaman ko kapag kasama kita. Hindi ko man ma-explain ng buo, pero naa-appreciate ko kung anong meron, at kung paano mo to pinaparamdam.
+
+Naa-appreciate ko yung mga ginagawa mo para sa’kin, kahit yung mga simpleng bagay lang. Kahit minsan sobrang sungit mo palagi, alam ko naman na may care ka, at yun yung mga bagay na hindi mo kailangang sabihin para mapansin. Nakikita at nararamdaman ko yun in your own way.
+
+Gusto ko lang sabihin na nagpapasalamat ako na nandito ka. I appreciate you more than you probably know.
+
+Hindi ko kailangan ng kung ano para malaman na mahalaga ka sa’kin. Masaya ako sa kung anong meron tayo ngayon, at nagpapasalamat ako dahil dumating ka sa buhay ko. You made things feel lighter, calmer, and more meaningful in ways you probably don’t even realize.
+
+I just want you to know that you are appreciated. You are special to me. And whatever this is, I’m grateful na ikaw ito.
+
+Pasensya na baby kung ito lang muna ngayon, babawi ako sayo sa susunod.
+
+Happy Valentine’s Day, Aly. ❤️
+
+-JJ`;
+
+    let typing = false;
+
+    function startMessage(card) {
+      if (typing) return; // avoid multiple clicks
+      typing = true;
+
+      // hide click instruction
+      document.getElementById('clickText').style.display = 'none';
+
+      const messageEl = document.getElementById('message');
+      let index = 0;
+      messageEl.innerHTML = '';
+      function type() {
+        if (index < text.length) {
+          messageEl.innerHTML += text[index] === '\n' ? '<br>' : text[index];
+          index++;
+          setTimeout(type, 20); // type speed
+        }
+      }
+      type();
+    }
+  </script>
+</body>
+</html>
